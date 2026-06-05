@@ -50,4 +50,10 @@ public class UrlService {
     public void deleteUrl(String shortCode){
         urlRepository.delete(this.getByShortCode(shortCode));
     }
+
+    public Url incrementClicks(String shortCode){
+        Url url = this.getByShortCode(shortCode);
+        url.setClicks(url.getClicks()+1);
+        return urlRepository.save(url);
+    }
 }
